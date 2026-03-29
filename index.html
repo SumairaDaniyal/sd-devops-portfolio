@@ -3,1108 +3,500 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sumaira Daniyal - DevOps Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Sumaira Daniyal - DevOps Engineer Portfolio</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --primary-color: #2c3e50;
-            --secondary-color: #3498db;
-            --accent-color: #1abc9c;
-            --text-color: #333;
-            --light-bg: #f9f9f9;
-            --dark-bg: #2c3e50;
-            --white: #fff;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --primary: #2c3e50; --secondary: #3498db; --accent: #1abc9c;
+            --text: #333; --light-bg: #f4f6f8; --white: #fff;
+            --shadow: 0 4px 20px rgba(0,0,0,0.10);
             --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        body {
-            color: var(--text-color);
-            background-color: var(--light-bg);
-            line-height: 1.6;
-            font-family: 'Poppins', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* Navigation Bar Styles */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: var(--shadow);
-            z-index: 999;
-            padding: 0 20px;
-            transition: all 0.3s ease;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 80px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .nav-logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            font-family: 'Raleway', sans-serif;
-            position: relative;
-        }
-
-        .nav-logo::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 3px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--accent-color);
-            transition: width 0.5s ease;
-        }
-
-        .nav-logo:hover::after {
-            width: 100%;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-        }
-
-        .nav-item {
-            margin-left: 30px;
-            position: relative;
-        }
-
-        .nav-link {
-            color: var(--text-color);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-            padding: 5px 0;
-        }
-
-        .nav-link:hover {
-            color: var(--accent-color);
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--accent-color);
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 100%;
-        }
-
-        .nav-social {
-            display: flex;
-            gap: 15px;
-        }
-
-        .nav-social a {
-            color: var(--primary-color);
-            font-size: 1.2rem;
-            transition: all 0.3s ease;
-        }
-
-        .nav-social a:hover {
-            color: var(--accent-color);
-            transform: translateY(-3px);
-        }
-
-        .hamburger {
-            display: none;
-            cursor: pointer;
-            font-size: 1.5rem;
-            color: var(--primary-color);
-        }
-
-        section {
-            padding: 100px 50px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        /* Home Section */
-        #home {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: var(--white);
-            text-align: center;
-            padding-top: 150px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        #home::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
-            background-size: cover;
-            background-position: center;
-            animation: wave 10s linear infinite;
-        }
-
-        @keyframes wave {
-            0% {
-                transform: translateX(0) translateY(0);
-            }
-            50% {
-                transform: translateX(-25%) translateY(-10px);
-            }
-            100% {
-                transform: translateX(0) translateY(0);
-            }
-        }
-
-        .home-content h1 {
-            font-size: 4rem;
-            margin-bottom: 10px;
-            animation: fadeInDown 1s ease;
-            font-family: 'Raleway', sans-serif;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .home-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            color: var(--accent-color);
-            animation: fadeInUp 1.5s ease;
-            position: relative;
-            display: inline-block;
-        }
-
-        .home-content h2::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 3px;
-            bottom: -10px;
-            left: 0;
-            background-color: var(--accent-color);
-            transform: scaleX(0);
-            transform-origin: bottom right;
-            transition: transform 0.5s ease;
-            animation: expandLine 2s ease 2s forwards;
-        }
-
-        @keyframes expandLine {
-            to {
-                transform: scaleX(1);
-                transform-origin: bottom left;
-            }
-        }
-
-        .home-content p {
-            font-size: 1.3rem;
-            max-width: 700px;
-            margin: 0 auto 30px;
-            animation: fadeIn 2s ease;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 15px 35px;
-            background-color: var(--accent-color);
-            color: var(--white);
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            animation: fadeIn 2.5s ease;
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 0%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: all 0.5s ease;
-            z-index: -1;
-        }
-
-        .btn:hover::before {
-            width: 100%;
-        }
-
-        .btn:hover {
-            background-color: #16a085;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        /* About Section */
-        #about {
-            background-color: var(--white);
-            position: relative;
-            overflow: hidden;
-        }
-
-        #about::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 100%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(26, 188, 156, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
-            animation: pulse 8s infinite alternate;
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-                opacity: 0.5;
-            }
-            100% {
-                transform: scale(1.1);
-                opacity: 0.8;
-            }
-        }
-
-        .section-title {
-            font-size: 3rem;
-            margin-bottom: 40px;
-            color: var(--primary-color);
-            position: relative;
-            padding-bottom: 15px;
-            font-family: 'Raleway', sans-serif;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 80px;
-            height: 4px;
-            background-color: var(--accent-color);
-            animation: expandWidth 1s ease forwards;
-        }
-
-        @keyframes expandWidth {
-            from {
-                width: 0;
-            }
-            to {
-                width: 80px;
-            }
-        }
-
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-
-        .about-text {
-            flex: 1;
-        }
-
-        .about-text p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-            opacity: 0;
-            animation: fadeInLeft 1s ease forwards;
-        }
-
-        .about-text p:nth-child(1) {
-            animation-delay: 0.2s;
-        }
-        .about-text p:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-        .about-text p:nth-child(3) {
-            animation-delay: 0.6s;
-        }
-
-        .skills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-       .skill {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    padding: 10px 20px;
-    border-radius: 30px;
-    font-size: 0.9rem;
-    box-shadow: var(--shadow);
-    transition: all 0.3s ease;
-    opacity: 0;
-    animation: fadeInUp 0.5s ease forwards;
-    color: white; /* Added for better text contrast */
-}
-.skill:hover {
-    transform: translateY(-5px);
-    background: #16a085;
-    color: white;
-}
-        .about-image {
-            flex: 1;
-            text-align: center;
-            position: relative;
-        }
-
-        .profile-img {
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 5px solid var(--accent-color);
-            box-shadow: var(--shadow);
-            animation: float 6s ease-in-out infinite;
-            position: relative;
-            z-index: 2;
-        }
-
-        @keyframes float {
-            0% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-            100% {
-                transform: translateY(0px);
-            }
-        }
-
-        .about-image::before {
-            content: '';
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            border-radius: 50%;
-            background: var(--gradient);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 1;
-            opacity: 0.2;
-            animation: pulse 4s infinite alternate;
-        }
-
-        /* Projects Section */
-        #projects {
-            background-color: var(--light-bg);
-            position: relative;
-            overflow: hidden;
-        }
-
-        #projects::before {
-            content: '';
-            position: absolute;
-            bottom: -50%;
-            left: -50%;
-            width: 100%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(52, 152, 219, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
-            animation: pulse 10s infinite alternate;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card {
-            background-color: var(--white);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: all 0.4s ease;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease forwards;
-            position: relative;
-            z-index: 2;
-        }
-
-        .project-card:nth-child(1) {
-            animation-delay: 0.2s;
-        }
-        .project-card:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-        .project-card:nth-child(3) {
-            animation-delay: 0.6s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-15px) scale(1.03);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .project-img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            transition: all 0.5s ease;
-        }
-
-        .project-card:hover .project-img {
-            transform: scale(1.1);
-        }
-
-        .project-info {
-            padding: 25px;
-        }
-
-        .project-info h3 {
-            margin-bottom: 10px;
-            color: var(--primary-color);
-            font-size: 1.4rem;
-        }
-
-        .project-info p {
-            margin-bottom: 15px;
-            font-size: 0.95rem;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 15px;
-        }
-
-        .tech {
-            background-color: var(--secondary-color);
-            color: var(--white);
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            transition: all 0.3s ease;
-        }
-
-        .tech:hover {
-            background-color: var(--accent-color);
-            transform: scale(1.1);
-        }
-
-        /* Contact Section */
-        #contact {
-            background-color: var(--white);
-            position: relative;
-            overflow: hidden;
-        }
-
-        #contact::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 100%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(26, 188, 156, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
-            animation: pulse 8s infinite alternate;
-        }
-
-        .contact-container {
-            display: flex;
-            gap: 50px;
-        }
-
-        .contact-info {
-            flex: 1;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 25px;
-            opacity: 0;
-            animation: fadeInLeft 0.8s ease forwards;
-        }
-
-        .contact-item:nth-child(1) {
-            animation-delay: 0.2s;
-        }
-        .contact-item:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-        .contact-item:nth-child(3) {
-            animation-delay: 0.6s;
-        }
-
-        .contact-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--gradient);
-            color: var(--white);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            font-size: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .contact-item:hover .contact-icon {
-            transform: rotate(15deg) scale(1.1);
-        }
-
-        .contact-form {
-            flex: 1;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-            opacity: 0;
-            animation: fadeInRight 0.8s ease forwards;
-        }
-
-        .form-group:nth-child(1) {
-            animation-delay: 0.2s;
-        }
-        .form-group:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-        .form-group:nth-child(3) {
-            animation-delay: 0.6s;
-        }
-        .form-group:nth-child(4) {
-            animation-delay: 0.8s;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 15px 20px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .form-control:focus {
-            border-color: var(--accent-color);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.2);
-        }
-
-        textarea.form-control {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--gradient);
-            color: var(--white);
-            text-align: center;
-            padding: 40px 20px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .footer-social {
-            display: flex;
-            justify-content: center;
-            gap: 25px;
-            margin-bottom: 20px;
-        }
-
-        .footer-social a {
-            color: var(--white);
-            font-size: 1.8rem;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .footer-social a:hover {
-            color: var(--accent-color);
-            transform: translateY(-5px) scale(1.2);
-        }
-
-        .footer-social a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 0;
-            background-color: var(--accent-color);
-            transition: width 0.3s ease;
-        }
-
-        .footer-social a:hover::after {
-            width: 100%;
-        }
-
-        /* Animations */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInLeft {
-            from {
-                opacity: 0;
-                transform: translateX(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        @keyframes fadeInRight {
-            from {
-                opacity: 0;
-                transform: translateX(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
-        }
-
-        /* Responsive Styles */
-        @media (max-width: 992px) {
-            .about-content, .contact-container {
-                flex-direction: column;
-            }
-            
-            .about-image {
-                order: -1;
-            }
-            
-            .profile-img {
-                width: 280px;
-                height: 280px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            section {
-                padding: 80px 30px;
-            }
-            
-            .home-content h1 {
-                font-size: 3rem;
-            }
-            
-            .home-content h2 {
-                font-size: 2rem;
-            }
-            
-            .section-title {
-                font-size: 2.5rem;
-            }
-            
-            .nav-menu {
-                position: fixed;
-                left: -100%;
-                top: 80px;
-                flex-direction: column;
-                background-color: var(--white);
-                width: 100%;
-                text-align: center;
-                transition: 0.3s;
-                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
-                padding: 20px 0;
-            }
-
-            .nav-menu.active {
-                left: 0;
-            }
-
-            .nav-item {
-                margin: 15px 0;
-            }
-
-            .hamburger {
-                display: block;
-            }
-
-            .nav-social {
-                display: none;
-            }
-        }
-
-        @media (max-width: 576px) {
-            section {
-                padding: 60px 20px;
-            }
-            
-            .home-content h1 {
-                font-size: 2.5rem;
-            }
-            
-            .home-content h2 {
-                font-size: 1.8rem;
-            }
-            
-            .profile-img {
-                width: 220px;
-                height: 220px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+            --gradient2: linear-gradient(135deg, #2c3e50, #3498db);
+        }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); background: var(--light-bg); line-height: 1.7; overflow-x: hidden; }
+
+        /* SVG icon helper */
+        .ico { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+        .ico svg { fill: currentColor; }
+
+        /* NAVBAR */
+        .navbar { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); box-shadow: 0 2px 20px rgba(0,0,0,0.08); z-index: 999; padding: 0 20px; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 75px; max-width: 1200px; margin: 0 auto; }
+        .nav-logo { font-size: 1.6rem; font-weight: 700; color: var(--primary); font-family: 'Raleway', sans-serif; }
+        .nav-menu { display: flex; list-style: none; gap: 5px; }
+        .nav-link { color: var(--text); text-decoration: none; font-weight: 500; padding: 6px 13px; border-radius: 8px; transition: all 0.25s; font-size: 0.92rem; }
+        .nav-link:hover { color: var(--accent); background: rgba(26,188,156,0.08); }
+        .nav-social { display: flex; gap: 14px; align-items: center; }
+        .nav-social a { color: var(--primary); transition: all 0.3s; display: flex; align-items: center; }
+        .nav-social a:hover { color: var(--accent); transform: translateY(-3px); }
+        .nav-social a svg { width: 22px; height: 22px; fill: currentColor; }
+        .hamburger { display: none; cursor: pointer; }
+        .hamburger svg { width: 26px; height: 26px; fill: var(--primary); }
+
+        /* SECTIONS */
+        section { padding: 110px 60px 80px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+
+        /* HOME */
+        #home { background: var(--gradient2); color: var(--white); text-align: center; padding-top: 160px; position: relative; overflow: hidden; }
+        #home::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.07) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(26,188,156,0.15) 0%, transparent 50%); pointer-events: none; }
+        .home-content { position: relative; z-index: 2; }
+        .home-content h1 { font-size: 3.8rem; font-weight: 700; margin-bottom: 12px; font-family: 'Raleway', sans-serif; text-shadow: 0 2px 20px rgba(0,0,0,0.2); animation: fadeDown 0.8s ease both; }
+        .home-content h2 { font-size: 2rem; color: var(--accent); margin-bottom: 22px; font-weight: 600; animation: fadeUp 1s ease 0.2s both; }
+        .home-content p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 35px; opacity: 0.88; animation: fadeUp 1s ease 0.4s both; }
+        .home-buttons { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; animation: fadeUp 1s ease 0.6s both; }
+        .home-social { display: flex; gap: 22px; justify-content: center; margin-top: 38px; animation: fadeUp 1s ease 0.8s both; }
+        .home-social a { color: rgba(255,255,255,0.85); transition: all 0.3s; display: flex; align-items: center; }
+        .home-social a:hover { color: var(--accent); transform: translateY(-5px) scale(1.15); }
+        .home-social svg { width: 32px; height: 32px; fill: currentColor; }
+
+        /* BUTTONS */
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 32px; border-radius: 50px; font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: none; transition: all 0.3s; font-family: 'Poppins', sans-serif; }
+        .btn svg { width: 17px; height: 17px; fill: currentColor; }
+        .btn-solid { background: var(--accent); color: white; box-shadow: 0 5px 20px rgba(26,188,156,0.35); }
+        .btn-solid:hover { background: #16a085; transform: translateY(-4px); box-shadow: 0 10px 25px rgba(26,188,156,0.4); }
+        .btn-outline { background: transparent; border: 2px solid white; color: white; }
+        .btn-outline:hover { background: white; color: var(--primary); transform: translateY(-4px); }
+
+        /* SECTION TITLE */
+        .section-title { font-size: 2.6rem; color: var(--primary); font-family: 'Raleway', sans-serif; font-weight: 700; margin-bottom: 45px; position: relative; padding-bottom: 16px; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 70px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--secondary)); }
+
+        /* ABOUT */
+        #about { background: var(--white); }
+        .about-content { display: flex; gap: 60px; align-items: center; }
+        .about-text { flex: 1.2; }
+        .about-text p { margin-bottom: 18px; font-size: 1rem; color: #555; }
+        .about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--light-bg); padding: 22px; border-radius: 14px; margin-bottom: 28px; }
+        .info-row { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; }
+        .info-row svg { width: 18px; height: 18px; fill: var(--accent); flex-shrink: 0; }
+        .info-row a { color: var(--secondary); text-decoration: none; }
+        .info-row a:hover { text-decoration: underline; }
+        .skills-wrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+        .skill-tag { background: var(--gradient); color: white; padding: 7px 16px; border-radius: 30px; font-size: 0.84rem; box-shadow: 0 2px 8px rgba(102,126,234,0.25); transition: all 0.3s; }
+        .skill-tag:hover { transform: translateY(-4px); background: linear-gradient(135deg, var(--accent), #16a085); }
+        .about-image { flex: 1; text-align: center; position: relative; }
+        .avatar-circle { width: 310px; height: 310px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; margin: 0 auto; border: 5px solid var(--accent); box-shadow: 0 10px 40px rgba(102,126,234,0.3); animation: float 6s ease-in-out infinite; overflow: hidden; position: relative; z-index: 2; }
+        .avatar-circle img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .avatar-circle svg { width: 120px; height: 120px; fill: rgba(255,255,255,0.85); }
+        .about-image::before { content: ''; position: absolute; width: 370px; height: 370px; border-radius: 50%; background: var(--gradient); opacity: 0.12; top: 50%; left: 50%; transform: translate(-50%,-50%); animation: pulse2 4s infinite alternate; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-20px)} }
+        @keyframes pulse2 { 0%{transform:translate(-50%,-50%) scale(1)} 100%{transform:translate(-50%,-50%) scale(1.1)} }
+
+        /* EXPERIENCE */
+        #experience { background: var(--light-bg); }
+        .timeline { max-width: 860px; position: relative; }
+        .timeline::before { content: ''; position: absolute; left: 28px; top: 0; bottom: 0; width: 3px; background: var(--gradient); border-radius: 3px; }
+        .tl-item { display: flex; gap: 28px; margin-bottom: 36px; }
+        .tl-dot { width: 58px; height: 58px; min-width: 58px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(102,126,234,0.35); z-index: 2; }
+        .tl-dot svg { width: 24px; height: 24px; fill: white; }
+        .tl-body { background: var(--white); padding: 24px 28px; border-radius: 14px; box-shadow: var(--shadow); flex: 1; transition: transform 0.3s; }
+        .tl-body:hover { transform: translateX(6px); }
+        .tl-body h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 4px; }
+        .tl-company { color: var(--secondary); font-weight: 600; font-size: 0.93rem; margin-bottom: 4px; }
+        .tl-period { font-size: 0.82rem; color: #999; margin-bottom: 12px; }
+        .tl-body ul { padding-left: 18px; font-size: 0.92rem; color: #555; }
+        .tl-body ul li { margin-bottom: 5px; }
+
+        /* PROJECTS */
+        #projects { background: var(--white); }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(310px,1fr)); gap: 28px; }
+        .proj-card { background: var(--white); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; border: 1px solid rgba(0,0,0,0.06); transition: all 0.4s; }
+        .proj-card:hover { transform: translateY(-12px); box-shadow: 0 20px 45px rgba(0,0,0,0.13); }
+        .proj-head { background: var(--gradient); padding: 24px; display: flex; align-items: center; gap: 14px; }
+        .proj-head svg { width: 36px; height: 36px; fill: white; flex-shrink: 0; }
+        .proj-head h3 { color: white; font-size: 1rem; font-family: 'Raleway', sans-serif; font-weight: 600; }
+        .proj-body { padding: 22px; }
+        .proj-body p { font-size: 0.92rem; color: #555; margin-bottom: 16px; }
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+        .tech-tag { background: var(--secondary); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; transition: all 0.3s; }
+        .tech-tag:hover { background: var(--accent); transform: scale(1.08); }
+        .proj-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 20px; border-radius: 30px; font-size: 0.84rem; font-weight: 600; text-decoration: none; transition: all 0.3s; background: #24292e; color: white; }
+        .proj-btn svg { width: 16px; height: 16px; fill: currentColor; }
+        .proj-btn:hover { background: #444; transform: translateY(-3px); }
+
+        /* CERTIFICATIONS */
+        #certifications { background: var(--light-bg); }
+        .cert-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(270px,1fr)); gap: 22px; }
+        .cert-card { background: var(--white); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); display: flex; gap: 16px; align-items: flex-start; border-left: 5px solid var(--accent); transition: transform 0.3s; }
+        .cert-card:hover { transform: translateY(-8px); }
+        .cert-icon svg { width: 34px; height: 34px; fill: var(--accent); }
+        .cert-card h3 { color: var(--primary); font-size: 0.95rem; margin-bottom: 5px; }
+        .cert-card p { font-size: 0.84rem; color: #777; line-height: 1.5; }
+        .badge { display: inline-block; background: var(--accent); color: white; font-size: 0.73rem; padding: 2px 9px; border-radius: 12px; margin-top: 6px; font-weight: 700; }
+
+        /* CONTACT */
+        #contact { background: var(--white); }
+        .contact-wrap { display: flex; gap: 55px; }
+        .contact-list { flex: 1; }
+        .contact-row { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; transition: transform 0.3s; }
+        .contact-row:hover { transform: translateX(6px); }
+        .contact-ico { width: 56px; height: 56px; min-width: 56px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(102,126,234,0.3); }
+        .contact-ico svg { width: 22px; height: 22px; fill: white; }
+        .contact-row h3 { font-size: 0.92rem; color: var(--primary); margin-bottom: 2px; font-weight: 600; }
+        .contact-row a { color: var(--secondary); text-decoration: none; font-size: 0.92rem; }
+        .contact-row a:hover { text-decoration: underline; }
+        .contact-row p { font-size: 0.92rem; }
+        .contact-form { flex: 1; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 7px; font-size: 0.92rem; }
+        .form-control { width: 100%; padding: 13px 18px; border: 1.5px solid #e0e0e0; border-radius: 10px; font-size: 0.95rem; font-family: 'Poppins', sans-serif; transition: all 0.3s; background: var(--light-bg); }
+        .form-control:focus { border-color: var(--accent); outline: none; background: white; box-shadow: 0 0 0 3px rgba(26,188,156,0.15); }
+        textarea.form-control { min-height: 140px; resize: vertical; }
+
+        /* FOOTER */
+        footer { background: var(--gradient); color: white; text-align: center; padding: 55px 20px; }
+        .footer-inner { max-width: 800px; margin: 0 auto; }
+        .footer-name { font-size: 1.9rem; font-family: 'Raleway', sans-serif; font-weight: 700; margin-bottom: 6px; }
+        .footer-role { opacity: 0.82; font-size: 0.97rem; margin-bottom: 28px; }
+        .footer-icons { display: flex; justify-content: center; gap: 22px; margin-bottom: 28px; flex-wrap: wrap; }
+        .footer-icons a { color: white; opacity: 0.85; transition: all 0.3s; display: flex; align-items: center; }
+        .footer-icons a:hover { opacity: 1; color: var(--accent); transform: translateY(-5px) scale(1.2); }
+        .footer-icons svg { width: 28px; height: 28px; fill: currentColor; }
+        .footer-divider { height: 1px; background: rgba(255,255,255,0.2); margin: 0 auto 20px; max-width: 300px; }
+        .footer-copy { font-size: 0.86rem; opacity: 0.7; }
+
+        /* ANIMATIONS */
+        @keyframes fadeDown { from{opacity:0;transform:translateY(-25px)} to{opacity:1;transform:translateY(0)} }
+        @keyframes fadeUp   { from{opacity:0;transform:translateY(25px)}  to{opacity:1;transform:translateY(0)} }
+
+        /* RESPONSIVE */
+        @media(max-width:900px){ .about-content,.contact-wrap{flex-direction:column} .about-image{order:-1} .about-info{grid-template-columns:1fr} }
+        @media(max-width:768px){
+            section{padding:90px 28px 60px} .home-content h1{font-size:2.8rem} .home-content h2{font-size:1.7rem} .section-title{font-size:2rem}
+            .nav-menu{position:fixed;left:-100%;top:75px;flex-direction:column;background:var(--white);width:100%;padding:20px 0;box-shadow:0 10px 30px rgba(0,0,0,0.1);transition:left 0.3s}
+            .nav-menu.active{left:0} .nav-item{margin:5px 0} .hamburger{display:block} .nav-social{display:none}
+        }
+        @media(max-width:500px){ section{padding:80px 18px 50px} .home-content h1{font-size:2.2rem} .avatar-circle{width:240px;height:240px} .projects-grid{grid-template-columns:1fr} .cert-grid{grid-template-columns:1fr} }
     </style>
 </head>
 <body>
-    <!-- Navigation Bar -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">Sumaira Daniyal</div>
-            <ul class="nav-menu">
-                <li class="nav-item">
-                    <a href="#home" class="nav-link">Home</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#about" class="nav-link">About</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#projects" class="nav-link">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a href="#contact" class="nav-link">Contact</a>
-                </li>
-            </ul>
-            <div class="nav-social">
-                <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">Sumaira Daniyal</div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+            <li class="nav-item"><a href="#experience" class="nav-link">Experience</a></li>
+            <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+            <li class="nav-item"><a href="#certifications" class="nav-link">Certifications</a></li>
+            <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-social">
+            <a href="https://github.com/SumairaDaniyal" target="_blank" title="GitHub">
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/sumairadaniyal" target="_blank" title="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="mailto:Sumairadaniyal8@gmail.com" title="Email">
+                <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-.904.732-1.636 1.636-1.636h.675L12 11.185l9.689-7.364h.675c.904 0 1.636.732 1.636 1.636z"/></svg>
+            </a>
+        </div>
+        <div class="hamburger" id="hamburger">
+            <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </div>
+    </div>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+    <div class="home-content">
+        <h1>Sumaira Daniyal</h1>
+        <h2>DevOps Engineer</h2>
+        <p>Aspiring DevOps Engineer passionate about CI/CD pipelines, Docker containerization, Kubernetes orchestration, AWS cloud deployment, and infrastructure automation with Terraform &amp; Ansible.</p>
+        <div class="home-buttons">
+            <a href="#projects" class="btn btn-solid">
+                <svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+                View My Work
+            </a>
+            <a href="SumairaDaniyal-Resume.pdf" download class="btn btn-outline">
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                Download Resume
+            </a>
+        </div>
+        <div class="home-social">
+            <a href="https://github.com/SumairaDaniyal" target="_blank" title="GitHub">
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/sumairadaniyal" target="_blank" title="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="mailto:Sumairadaniyal8@gmail.com" title="Gmail">
+                <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-.904.732-1.636 1.636-1.636h.675L12 11.185l9.689-7.364h.675c.904 0 1.636.732 1.636 1.636z"/></svg>
+            </a>
+           
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+        <div class="about-text">
+            <p>Hello! I'm <strong>Sumaira Daniyal</strong>, an aspiring DevOps Engineer from Karachi, Pakistan with hands-on training in CI/CD pipeline implementation, Docker containerization, Kubernetes orchestration, and AWS cloud deployment.</p>
+            <p>I'm passionate about building reliable, automated deployment workflows, eager to contribute to real-world DevOps projects and bridge the gap between development and operations.</p>
+            <div class="about-info">
+                <div class="info-row"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>Karachi, Pakistan</span></div>
+                <div class="info-row"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.43 1.8z"/></svg><a href="tel:+923001234567">+923001234567</a></div>
+                <div class="info-row"><svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-.904.732-1.636 1.636-1.636h.675L12 11.185l9.689-7.364h.675c.904 0 1.636.732 1.636 1.636z"/></svg><a href="mailto:Sumairadaniyal8@gmail.com">Sumairadaniyal8@gmail.com</a></div>
+                <div class="info-row"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><a href="https://linkedin.com/in/sumairadaniyal" target="_blank">linkedin.com/in/sumairadaniyal</a></div>
+                <div class="info-row"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg><a href="https://github.com/SumairaDaniyal" target="_blank">github.com/SumairaDaniyal</a></div>
+                <div class="info-row"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg><a href="SumairaDaniyal-Resume.pdf" download>Download Resume (PDF)</a></div>
             </div>
-            <div class="hamburger">
-                <i class="fas fa-bars"></i>
+            <h3 style="margin-bottom:14px;color:var(--primary);font-size:1rem;">Skills &amp; Technologies</h3>
+            <div class="skills-wrap">
+                <span class="skill-tag">AWS (EC2, S3)</span><span class="skill-tag">Azure (VMs, Storage)</span>
+                <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span>
+                <span class="skill-tag">Jenkins</span><span class="skill-tag">GitHub Actions</span>
+                <span class="skill-tag">Terraform</span><span class="skill-tag">Ansible</span>
+                <span class="skill-tag">Linux (Ubuntu)</span><span class="skill-tag">Git &amp; GitHub</span>
+                <span class="skill-tag">Bash Scripting</span><span class="skill-tag">Python</span>
+                <span class="skill-tag">Flask</span><span class="skill-tag">Zabbix</span>
+                <span class="skill-tag">HTML / CSS / JS</span><span class="skill-tag">PHP &amp; SQL</span>
             </div>
         </div>
-    </nav>
-
-    <!-- Main Content -->
-    <div class="main-content">
-        <!-- Home Section -->
-        <section id="home">
-            <div class="home-content">
-                <h1>Sumaira Daniyal</h1>
-                <h2>DevOps Engineer</h2>
-                <p>Passionate about building efficient, scalable, and automated solutions. Experienced in CI/CD pipelines, cloud infrastructure, and containerization technologies.</p>
-                <a href="#projects" class="btn">View My Work</a>
+        <div class="about-image">
+            <div class="avatar-circle">
+                <img src="./images/img.1.jpg" alt="Sumaira Daniyal" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+                <svg style="display:none" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
             </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Hello! I'm Sumaira Daniyal, a dedicated DevOps Engineer with a passion for creating efficient development workflows and robust infrastructure solutions.</p>
-                    <p>With expertise in cloud platforms, containerization, and automation tools, I help teams deliver software faster and more reliably.</p>
-                    <p>My goal is to bridge the gap between development and operations, ensuring seamless deployment processes and maintaining system stability.</p>
-                    
-                    <h3>Skills & Technologies</h3>
-                    <div class="skills">
-                        <span class="skill">AWS</span>
-                        <span class="skill">Docker</span>
-                        <span class="skill">Kubernetes</span>
-                        <span class="skill">Jenkins</span>
-                        <span class="skill">Terraform</span>
-                        <span class="skill">Ansible</span>
-                        <span class="skill">Git</span>
-                        <span class="skill">CI/CD</span>
-                        <span class="skill">Linux</span>
-                        <span class="skill">Python</span>
-                        <span class="skill">Bash Scripting</span>
-                        <span class="skill">Monitoring</span>
-                    </div>
-                </div>
-                <div class="about-image">
-                    <div class="profile-img-placeholder">
-                        <img src="./images/./img.1.jpg" alt="Sumaira Daniyal" class="profile-img">
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects">
-            <h2 class="section-title">My Projects</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <img src="./images/img.p1.png" alt="Project 1" class="project-img">
-                    <div class="project-info">
-                        <h3>Automated CI/CD Pipeline</h3>
-                        <p>Designed and implemented a complete CI/CD pipeline using Jenkins, Docker, and Kubernetes for automated testing and deployment.</p>
-                        <div class="project-tech">
-                            <span class="tech">Jenkins</span>
-                            <span class="tech">Docker</span>
-                            <span class="tech">Kubernetes</span>
-                        </div>
-                        <a href="#" class="btn">View Details</a>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <img src="./images/img.p2.jpg" alt="Project 2" class="project-img">
-                    <div class="project-info">
-                        <h3>Cloud Infrastructure Automation</h3>
-                        <p>Created infrastructure as code using Terraform to deploy and manage AWS resources, reducing manual configuration time by 80%.</p>
-                        <div class="project-tech">
-                            <span class="tech">Terraform</span>
-                            <span class="tech">AWS</span>
-                            <span class="tech">Ansible</span>
-                        </div>
-                        <a href="#" class="btn">View Details</a>
-                    </div>
-                </div>
-                
-                <div class="project-card">
-                    <img src="./images/img.p3.png" alt="Project 3" class="project-img">
-                    <div class="project-info">
-                        <h3>Containerized Microservices</h3>
-                        <p>Migrated a monolithic application to a microservices architecture using Docker and orchestrated with Kubernetes.</p>
-                        <div class="project-tech">
-                            <span class="tech">Docker</span>
-                            <span class="tech">Kubernetes</span>
-                            <span class="tech">Microservices</span>
-                        </div>
-                        <a href="#" class="btn">View Details</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact">
-            <h2 class="section-title">Get In Touch</h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h3>Email</h3>
-                            <p>sumairadaniyal8@gmail.com</p>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div>
-                            <h3>Phone</h3>
-                            <p>03334088951</p>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div>
-                            <h3>Location</h3>
-                            <p>Karachi, Pakistan</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="contact-form">
-                    <form>
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input type="text" id="name" class="form-control" placeholder="Your Name">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" class="form-control" placeholder="Your Email">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" class="form-control" placeholder="Subject">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" class="form-control" placeholder="Your Message"></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn">Send Message</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <div class="footer-content">
-                <div class="footer-social">
-                    <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
-                    <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
-                </div>
-                <p>&copy; 2023 Sumaira Daniyal. All Rights Reserved.</p>
-            </div>
-        </footer>
+        </div>
     </div>
+</section>
 
-    <script>
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-                
-                // Close mobile menu if open
-                const navMenu = document.querySelector('.nav-menu');
-                navMenu.classList.remove('active');
-            });
-        });
+<!-- EXPERIENCE -->
+<section id="experience">
+    <h2 class="section-title">Experience &amp; Education</h2>
+    <div class="timeline">
 
-        // Mobile menu toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navMenu = document.querySelector('.nav-menu');
+        <div class="tl-item">
+            <div class="tl-dot"><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></div>
+            <div class="tl-body">
+                <h3>DevOps Engineer Training – Hands-On Certification</h3>
+                <div class="tl-company">Corvit Systems</div>
+                <div class="tl-period">Sep 2025 – Dec 2025</div>
+                <ul>
+                    <li>Implemented CI/CD pipelines using Jenkins and GitHub Actions for automated build and deployment</li>
+                    <li>Containerized applications using Docker; managed orchestration with Kubernetes</li>
+                    <li>Managed AWS EC2 deployments, Linux system administration, and IaC with Terraform &amp; Ansible</li>
+                </ul>
+            </div>
+        </div>
 
-        hamburger.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
+        <div class="tl-item">
+            <div class="tl-dot"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+            <div class="tl-body">
+                <h3>ACCP Diploma – Full-Stack Web Development <span style="font-weight:400;color:#aaa;font-size:0.85rem">(In Progress)</span></h3>
+                <div class="tl-company">Aptech Learning</div>
+                <div class="tl-period">Dec 2023 – Dec 2026</div>
+            </div>
+        </div>
 
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
-                navMenu.classList.remove('active');
-            }
-        });
+        <div class="tl-item">
+            <div class="tl-dot"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 3.9 2.4-7.4L2 9.4h7.6L12 2z"/></svg></div>
+            <div class="tl-body">
+                <h3>Diploma in Information Systems Management</h3>
+                <div class="tl-company">Aptech Computer Education</div>
+                <div class="tl-period">Feb 2025</div>
+                <p style="font-size:0.92rem;color:#555">Graduated with <strong style="color:var(--accent)">Distinction</strong></p>
+            </div>
+        </div>
 
-        // Navbar background on scroll
-        window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 50) {
-                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
-                navbar.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
-            } else {
-                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
-                navbar.style.boxShadow = 'var(--shadow)';
-            }
-        });
+        <div class="tl-item">
+            <div class="tl-dot"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg></div>
+            <div class="tl-body">
+                <h3>Assistant – Secretariat Department</h3>
+                <div class="tl-company">Malir Development Authority</div>
+                <div class="tl-period">2017 – 2019</div>
+                <ul><li>Managed administrative operations including document handling, record keeping, and inter-departmental coordination</li></ul>
+            </div>
+        </div>
 
-        // Animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+        <div class="tl-item">
+            <div class="tl-dot"><svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg></div>
+            <div class="tl-body">
+                <h3>BA – International Relations &amp; Affairs</h3>
+                <div class="tl-company">University of Karachi</div>
+            </div>
+        </div>
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
+    </div>
+</section>
 
-        // Observe elements for animation
-        document.querySelectorAll('.skill').forEach(el => {
-            observer.observe(el);
-        });
+<!-- PROJECTS -->
+<section id="projects">
+    <h2 class="section-title">My Projects</h2>
+    <div class="projects-grid">
 
-        document.querySelectorAll('.project-card').forEach(el => {
-            observer.observe(el);
-        });
+        <div class="proj-card">
+            <div class="proj-head">
+                <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                <h3>Resume Hosting – Flask + Docker + CI/CD + AWS EC2</h3>
+            </div>
+            <div class="proj-body">
+                <p>Built a Flask-based resume website, containerized with Docker, automated CI/CD via GitHub Actions, and deployed on AWS EC2. Full end-to-end DevOps pipeline from code to cloud.</p>
+                <div class="tech-tags"><span class="tech-tag">Flask</span><span class="tech-tag">Docker</span><span class="tech-tag">GitHub Actions</span><span class="tech-tag">AWS EC2</span><span class="tech-tag">CI/CD</span></div>
+                <a href="https://github.com/SumairaDaniyal/resumewebgpt" target="_blank" class="proj-btn">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    View on GitHub
+                </a>
+            </div>
+        </div>
 
-        document.querySelectorAll('.contact-item').forEach(el => {
-            observer.observe(el);
-        });
+        <div class="proj-card">
+            <div class="proj-head">
+                <svg viewBox="0 0 24 24"><path d="M22 12.5c0-.28-.02-.55-.06-.83l1.8-1.4c.16-.13.21-.34.12-.52l-1.71-2.96a.39.39 0 00-.49-.17l-2.12.85a6.14 6.14 0 00-1.43-.83l-.32-2.26A.39.39 0 0017.39 4h-3.43a.39.39 0 00-.39.33l-.32 2.26c-.52.2-1 .48-1.43.83l-2.12-.85a.39.39 0 00-.49.17L7.5 9.7c-.09.17-.05.39.12.52l1.8 1.4c-.04.27-.06.55-.06.83s.02.55.06.83l-1.8 1.4c-.16.13-.21.34-.12.52l1.71 2.96c.1.17.31.23.49.17l2.12-.85c.44.35.91.62 1.43.83l.32 2.26c.05.19.22.33.39.33h3.43c.18 0 .34-.14.39-.33l.32-2.26c.52-.2 1-.48 1.43-.83l2.12.85c.18.07.39 0 .49-.17l1.71-2.96c.09-.17.05-.39-.12-.52l-1.8-1.4c.04-.27.06-.55.06-.83zm-6.18 2.32a2.82 2.82 0 110-5.64 2.82 2.82 0 010 5.64z"/></svg>
+                <h3>Flask App with Docker</h3>
+            </div>
+            <div class="proj-body">
+                <p>Developed and containerized a Flask web application using Docker. Managed the complete container lifecycle and version control via GitHub, demonstrating containerization best practices.</p>
+                <div class="tech-tags"><span class="tech-tag">Flask</span><span class="tech-tag">Docker</span><span class="tech-tag">Python</span><span class="tech-tag">GitHub</span></div>
+                <a href="https://github.com/SumairaDaniyal/flask-app" target="_blank" class="proj-btn">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    View on GitHub
+                </a>
+            </div>
+        </div>
 
-        document.querySelectorAll('.form-group').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+        <div class="proj-card">
+            <div class="proj-head">
+                <svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+                <h3>Cloud Infrastructure Automation</h3>
+            </div>
+            <div class="proj-body">
+                <p>Provisioned and automated AWS cloud infrastructure using Terraform and Ansible for configuration management. Hands-on IaC project from DevOps training at Corvit Systems.</p>
+                <div class="tech-tags"><span class="tech-tag">Terraform</span><span class="tech-tag">Ansible</span><span class="tech-tag">AWS EC2</span><span class="tech-tag">Linux</span></div>
+                <a href="https://github.com/SumairaDaniyal" target="_blank" class="proj-btn">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    GitHub Profile
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+    <h2 class="section-title">Certifications &amp; Achievements</h2>
+    <div class="cert-grid">
+
+        <div class="cert-card">
+            <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 4l5 2.18V11c0 3.5-2.33 6.79-5 7.93-2.67-1.14-5-4.43-5-7.93V7.18L12 5z"/></svg></div>
+            <div><h3>DevOps Engineer Training Certificate</h3><p>Corvit Systems — Sep–Dec 2025<br>CI/CD, Docker, Git, Linux, AWS fundamentals</p></div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg></div>
+            <div><h3>ACCP Diploma – Full-Stack Web Development</h3><p>Aptech Computer Education<br>In Progress (Dec 2023 – Dec 2026)</p></div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 3.9 2.4-7.4L2 9.4h7.6L12 2z"/></svg></div>
+            <div><h3>Techwiz 5 – Global IT Competition</h3><p>Aptech Computer Education — Sep 2024<br>International participation certificate</p></div>
+        </div>
+
+        <div class="cert-card">
+            <div class="cert-icon"><svg viewBox="0 0 24 24"><path d="M5 4v3H4c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2h-1V4H5zm2 0h10v3H7V4zM4 9h16v7H4V9zm7 1v5h2v-5h-2z"/></svg></div>
+            <div><h3>Diploma in Information Systems Management</h3><p>Aptech Computer Education — Feb 2025</p><div class="badge">Distinction</div></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="contact-wrap">
+        <div class="contact-list">
+
+            <div class="contact-row">
+                <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-.904.732-1.636 1.636-1.636h.675L12 11.185l9.689-7.364h.675c.904 0 1.636.732 1.636 1.636z"/></svg></div>
+                <div><h3>Gmail</h3><a href="mailto:Sumairadaniyal8@gmail.com">Sumairadaniyal8@gmail.com</a></div>
+            </div>
+
+            <div class="contact-row">
+                <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.43 1.8z"/></svg></div>
+                <div><h3>Phone</h3><a href="tel:+923001234567">+92 300 1234567</a> </div>
+            </div>
+
+            <div class="contact-row">
+                <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></div>
+                <div><h3>LinkedIn</h3><a href="https://linkedin.com/in/sumairadaniyal" target="_blank">linkedin.com/in/sumairadaniyal</a></div>
+            </div>
+
+            <div class="contact-row">
+                <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></div>
+                <div><h3>GitHub</h3><a href="https://github.com/SumairaDaniyal" target="_blank">github.com/SumairaDaniyal</a></div>
+            </div>
+
+            <div class="contact-row">
+                <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+                <div><h3>Location</h3><p>Karachi, Pakistan</p></div>
+            </div>
+
+            <div class="contact-row">
+                <div class="contact-ico"><svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg></div>
+                <div><h3>Resume</h3><a href="SumairaDaniyal-Resume.pdf" download>Download PDF Resume</a></div>
+            </div>
+
+        </div>
+        <div class="contact-form">
+            <div class="form-group"><label>Your Name</label><input type="text" id="cname" class="form-control" placeholder="Full Name"></div>
+            <div class="form-group"><label>Your Email</label><input type="email" id="cemail" class="form-control" placeholder="email@example.com"></div>
+            <div class="form-group"><label>Subject</label><input type="text" id="csubject" class="form-control" placeholder="What is this about?"></div>
+            <div class="form-group"><label>Message</label><textarea id="cmessage" class="form-control" placeholder="Your message here..."></textarea></div>
+            <button class="btn btn-solid" onclick="sendEmail()">
+                <svg viewBox="0 0 24 24" style="width:17px;height:17px;fill:currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                Send Message
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-name">Sumaira Daniyal</div>
+        <div class="footer-role">DevOps Engineer &nbsp;&middot;&nbsp; Karachi, Pakistan</div>
+        <div class="footer-icons">
+            <a href="https://github.com/SumairaDaniyal" target="_blank" title="GitHub">
+                <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/sumairadaniyal" target="_blank" title="LinkedIn">
+                <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="mailto:Sumairadaniyal8@gmail.com" title="Gmail">
+                <svg viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-.904.732-1.636 1.636-1.636h.675L12 11.185l9.689-7.364h.675c.904 0 1.636.732 1.636 1.636z"/></svg>
+            </a>
+            <a href="tel:+923334088951" title="Phone">
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.43 1.8z"/></svg>
+            </a>
+            <a href="SumairaDaniyal-Resume.pdf" download title="Download Resume">
+                <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            </a>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-copy">&copy; 2025 Sumaira Daniyal &nbsp;&middot;&nbsp; All Rights Reserved</div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('hamburger').addEventListener('click',()=>document.querySelector('.nav-menu').classList.toggle('active'));
+    document.addEventListener('click',e=>{const h=document.getElementById('hamburger'),m=document.querySelector('.nav-menu');if(!h.contains(e.target)&&!m.contains(e.target))m.classList.remove('active');});
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)window.scrollTo({top:t.offsetTop-75,behavior:'smooth'});document.querySelector('.nav-menu').classList.remove('active');});});
+    window.addEventListener('scroll',()=>{document.querySelector('.navbar').style.boxShadow=window.scrollY>40?'0 2px 30px rgba(0,0,0,0.13)':'0 2px 20px rgba(0,0,0,0.08)';});
+    function sendEmail(){
+        const n=document.getElementById('cname').value.trim(),e=document.getElementById('cemail').value.trim(),s=document.getElementById('csubject').value.trim(),m=document.getElementById('cmessage').value.trim();
+        if(!n||!e||!s||!m){alert('Please fill in all fields.');return;}
+        window.location.href=`mailto:Sumairadaniyal8@gmail.com?subject=${encodeURIComponent(s)}&body=${encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m)}`;
+    }
+    const obs=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){en.target.style.opacity='1';en.target.style.transform='translateY(0)';}},{threshold:0.08}));
+    document.querySelectorAll('.proj-card,.cert-card,.tl-body,.contact-row').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(28px)';el.style.transition='opacity 0.55s ease,transform 0.55s ease';obs.observe(el);});
+</script>
 </body>
 </html>
